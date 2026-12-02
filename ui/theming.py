@@ -107,6 +107,15 @@ PRESETS: dict[str, dict[str, str]] = {
         "red": "#e05f77", "green": "#8fc79f", "yellow": "#e6bd77",
         "purple": "#cf8fd6",
     },
+    # Farben der Trans-Flagge: Hellblau als Akzent, Rosa als Hervorhebung,
+    # Weiss als Schrift - auf dunklem Blaugrau, damit es lesbar bleibt.
+    "trans": {
+        "bg": "#171a24", "sidebar": "#1c2030", "bg2": "#22273a",
+        "bg3": "#2d3349", "border": "#3c4360",
+        "fg": "#ffffff", "dim": "#9aa6c4", "accent": "#5bcefa",
+        "red": "#e5607a", "green": "#7fd6a4", "yellow": "#e6c07b",
+        "purple": "#f5a9b8",
+    },
     "mono": {
         "bg": "#0d0d0d", "sidebar": "#141414", "bg2": "#1a1a1a",
         "bg3": "#262626", "border": "#383838",
@@ -117,6 +126,16 @@ PRESETS: dict[str, dict[str, str]] = {
 }
 
 DEFAULT_PRESET = "default"
+
+# Vorlagen, die eine Flagge sind: ihre Streifen von oben nach unten. Die
+# Kachel zeigt dann die Flagge selbst, und das Fenster bekommt die Streifen
+# gedaempft als Hintergrund (window_background_style), solange kein eigenes
+# Bild gesetzt ist.
+FLAGS: dict[str, tuple[str, ...]] = {
+    "trans": ("#5bcefa", "#f5a9b8", "#ffffff", "#f5a9b8", "#5bcefa"),
+}
+#: wie stark die Flagge hinter den Karten durchscheint (0 = gar nicht)
+FLAG_STRENGTH = 0.22
 
 # Lebende Farbtabelle. Andere Module halten eine Referenz hierauf.
 COLORS: dict[str, str] = dict(PRESETS[DEFAULT_PRESET])
@@ -423,10 +442,30 @@ QSlider::handle:horizontal {{ background: {c['accent']}; width: 14px;
 """
 
 
+def flag_gradient(name: str, strength: float = FLAG_STRENGTH) -> str | None:
+    """Die Streifen einer Flaggen-Vorlage als harter Verlauf von oben nach
+    unten, mit der Fensterfarbe gemischt, damit Text darauf lesbar bleibt."""
+    stripes = FLAGS.get(name)
+    if not stripes:
+        return None
+    step = 1 / len(stripes)
+    stops = []
+    for i, color in enumerate(stripes):
+        tone = mix(COLORS["bg"], color, strength)
+        start, end = i * step, (i + 1) * step - 0.0001
+        stops.append(f"stop:{start:.4f} {tone}")
+        stops.append(f"stop:{min(end, 1):.4f} {tone}")
+    return ("qlineargradient(x1:0, y1:0, x2:0, y2:1, "
+            + ", ".join(stops) + ")")
+
+
 def window_background_style() -> str:
     """Eigener Block fuers Hintergrundbild, sonst erbt es jedes Kindwidget."""
     path = background()
     if not path:
+        flag = flag_gradient(_state["preset"])
+        if flag:
+            return f"QMainWindow {{ background: {flag}; }}"
         return f"QMainWindow {{ background: {COLORS['bg']}; }}"
     escaped = str(path).replace("\\", "/")
     return (f'QMainWindow {{ background-color: {COLORS["bg"]};'

@@ -52,11 +52,20 @@ class ThemeTile(QtWidgets.QAbstractButton):
         strip_h = height - 24
 
         painter.setPen(QtCore.Qt.PenStyle.NoPen)
-        step = (width - 8) / len(self.STRIPES)
-        for i, key in enumerate(self.STRIPES):
-            painter.setBrush(QtGui.QColor(self.colors.get(key, "#000000")))
-            painter.drawRect(QtCore.QRectF(4 + i * step, 4, step + 0.5,
-                                           strip_h - 8))
+        flag = theming.FLAGS.get(self.name)
+        if flag:
+            # Flaggen-Vorlagen zeigen die Flagge, waagerecht wie im Original
+            step = (strip_h - 8) / len(flag)
+            for i, color in enumerate(flag):
+                painter.setBrush(QtGui.QColor(color))
+                painter.drawRect(QtCore.QRectF(4, 4 + i * step, width - 8,
+                                               step + 0.5))
+        else:
+            step = (width - 8) / len(self.STRIPES)
+            for i, key in enumerate(self.STRIPES):
+                painter.setBrush(QtGui.QColor(self.colors.get(key, "#000000")))
+                painter.drawRect(QtCore.QRectF(4 + i * step, 4, step + 0.5,
+                                               strip_h - 8))
 
         painter.setPen(QtGui.QPen(
             QtGui.QColor(NORD["accent"] if self.isChecked() else NORD["border"]),

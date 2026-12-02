@@ -4,6 +4,17 @@ The most noticeable changes per release, a few lines each. Every detail and
 every fix is in the [full changelog](https://github.com/yakuda-stack/Dream-VoiceTraining/blob/main/CHANGELOG.md).
 
 
+## 1.2.1 — 2026-12-02
+
+- **Send feedback right from the app:** *Settings → Info → 📝 Send
+  feedback* – wish, feedback, bug or other, straight to the developer. No
+  GitHub account or Discord server needed.
+- **Nothing sent without your tick:** optional contact info if you want to
+  be asked back; system info and debug log only after you agree – *› What
+  is sent* shows exactly what. Recordings are never sent.
+- **New theme "Trans"** under *Settings → Design* – light blue, pink and
+  white.
+
 ## 1.2.0 — 2026-11-11
 
 - **Progress chart** under *Sessions → Progress*, plus an *In target* share

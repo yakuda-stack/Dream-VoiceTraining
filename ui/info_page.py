@@ -40,11 +40,13 @@ class InfoPage(QtWidgets.QWidget):
 
     Verbindungen nach draußen: die Update-Prüfung beim Start (nur nach
     Zustimmung, hier änderbar) und der Changelog, wenn jemand den Knopf drückt. Gesendet
-    wird dabei nichts außer der Anfrage selbst.
+    wird dabei nichts außer der Anfrage selbst. Seit 1.2.1 dazu "Feedback
+    senden" — nur auf Knopfdruck und mit Zustimmung (ui/feedback_dialog.py).
     """
 
     intro_requested = QtCore.Signal()
     debug_requested = QtCore.Signal()
+    feedback_requested = QtCore.Signal()
     changelog_requested = QtCore.Signal()
     highlights_requested = QtCore.Signal()
 
@@ -61,6 +63,9 @@ class InfoPage(QtWidgets.QWidget):
         self.btn_intro = QtWidgets.QPushButton("▶  " + i18n.t("intro_restart"))
         self.btn_intro.setObjectName("primary")
         self.btn_intro.clicked.connect(self.intro_requested)
+        self.btn_feedback = QtWidgets.QPushButton(
+            "📝  " + i18n.t("feedback_btn"))
+        self.btn_feedback.clicked.connect(self.feedback_requested)
         self.btn_debug = QtWidgets.QPushButton("🐞  " + i18n.t("debug"))
         self.btn_debug.clicked.connect(self.debug_requested)
         # Changelog und Highlights sitzen seit 1.1.7 als zweite Zeile unter
@@ -78,7 +83,8 @@ class InfoPage(QtWidgets.QWidget):
         folder.clicked.connect(
             lambda: QtGui.QDesktopServices.openUrl(
                 QtCore.QUrl.fromLocalFile(str(paths.CONFIG_DIR))))
-        for widget in (self.btn_intro, self.btn_debug, copy, folder):
+        for widget in (self.btn_intro, self.btn_feedback, self.btn_debug,
+                       copy, folder):
             actions.addWidget(widget)
         actions.addStretch(1)
         root.addLayout(actions)

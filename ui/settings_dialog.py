@@ -29,6 +29,7 @@ from ui.theming import COLORS as NORD
 from core.settings import PARAMS, Settings
 from ui.changelog import (ChangelogDialog, HighlightsDialog)
 from ui.debug_dialog import DebugDialog
+from ui.feedback_dialog import FeedbackDialog
 from ui.design_editor import DesignEditor
 from ui.dialog_common import CUSTOM_LABEL
 from ui.info_page import InfoPage
@@ -104,6 +105,7 @@ class SettingsDialog(QtWidgets.QDialog):
         self.info = InfoPage()
         self.info.intro_requested.connect(self.intro_requested)
         self.info.debug_requested.connect(self._open_debug)
+        self.info.feedback_requested.connect(self._open_feedback)
         self.info.changelog_requested.connect(self._open_changelog)
         self.info.highlights_requested.connect(self._open_highlights)
         self.tabs.addTab(self.info, i18n.t("tab_info"))
@@ -265,6 +267,9 @@ class SettingsDialog(QtWidgets.QDialog):
     def _open_debug(self) -> None:
         dialog = self._show(DebugDialog(self))
         dialog.finished.connect(self.info.update_debug_badge)
+
+    def _open_feedback(self) -> None:
+        self._show(FeedbackDialog(self))
 
     def _open_changelog(self) -> None:
         self._show(ChangelogDialog(self))

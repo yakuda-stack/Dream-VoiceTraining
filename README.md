@@ -30,9 +30,9 @@ Native support for **Linux** and **Windows**. No setup required for portable ver
 | :--- | :--- | :--- |
 | **Linux (One-liner)** | `curl -fsSL https://raw.githubusercontent.com/yakuda-stack/Dream-VoiceTraining/main/install.sh \| bash` | Auto-installs on Arch, Ubuntu, Debian, Fedora, openSUSE |
 | **Arch / CachyOS (AUR)** | `paru -S dream-voicetraining` | Official AUR package |
-| **Linux (AppImage)** | [Download AppImage](https://github.com/yakuda-stack/Dream-VoiceTraining/releases/download/v1.2.0/Dream-VoiceTraining-1.2.0-x86_64.AppImage) | Single file execution (`chmod +x` & run) |
-| **Windows (Installer)** | [Download Setup `.exe`](https://github.com/yakuda-stack/Dream-VoiceTraining/releases/download/v1.2.0/Dream-VoiceTraining-1.2.0.exe) | Sets itself up on first run: Start Menu and Desktop shortcuts, no admin rights, uninstall via Apps & Features |
-| **Windows (Portable)** | [Download Portable `.exe`](https://github.com/yakuda-stack/Dream-VoiceTraining/releases/download/v1.2.0/Dream-VoiceTraining-1.2.0-Portable.exe) | Self-contained, stores data in local folder |
+| **Linux (AppImage)** | [Download AppImage](https://github.com/yakuda-stack/Dream-VoiceTraining/releases/download/v1.2.1/Dream-VoiceTraining-1.2.1-x86_64.AppImage) | Single file execution (`chmod +x` & run) |
+| **Windows (Installer)** | [Download Setup `.exe`](https://github.com/yakuda-stack/Dream-VoiceTraining/releases/download/v1.2.1/Dream-VoiceTraining-1.2.1.exe) | Sets itself up on first run: Start Menu and Desktop shortcuts, no admin rights, uninstall via Apps & Features |
+| **Windows (Portable)** | [Download Portable `.exe`](https://github.com/yakuda-stack/Dream-VoiceTraining/releases/download/v1.2.1/Dream-VoiceTraining-1.2.1-Portable.exe) | Self-contained, stores data in local folder |
 | **All Releases** | [GitHub Releases Overview](https://github.com/yakuda-stack/Dream-VoiceTraining/releases) | View all release history & full changelogs |
 
 ---
@@ -60,7 +60,8 @@ Native support for **Linux** and **Windows**. No setup required for portable ver
 - **Streak & Break Reminder:** Days in a row with a recording, and a gentle reminder to rest after 20 minutes (adjustable).
 - **Custom Target Profiles:** Compare your measurements against Masculine, Androgynous, Feminine, or custom reference ranges.
 - **Update Notice:** The version number at the bottom right turns yellow when a new release is out — one click shows what is new and the right download.
-- **Private by Design:** Follows XDG specs. No tracking, no telemetry, no cloud dependency. Network requests only for the update check if you allow it (asked once) and for the changelog.
+- **Send Feedback:** *Settings → Info → Send feedback* — wish, feedback, bug or other, straight to the developer's Discord. Optional name and up to 5 contacts; no GitHub account or server join needed.
+- **Private by Design:** Follows XDG specs. No tracking, no telemetry, no cloud dependency. Network requests only for the update check if you allow it (asked once), for the changelog, and when you send feedback (only what you typed and ticked; system info and debug log only with your consent, home folder and user name hidden, recordings never).
 
 **Languages:** English and German built in. Every file in [`locales/`](locales) appears in the language dropdown — copy `en.json`, set `"lang"` and `"name"` at the top and translate. Missing texts fall back to English. Own files can also go into `~/.config/dream-voicetraining/locales/`.
 

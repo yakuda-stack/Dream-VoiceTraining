@@ -132,7 +132,7 @@ _state = {"active_template": DEFAULT_TEMPLATE, "user_templates": {}, "device": N
           "naming": None, "name_counter": {"period": "", "value": 0},
           "practice_texts": {}, "practice_choice": "builtin",
           "user_types": {}, "reference_file": None, "break_minutes": 20,
-          "update_check": None}
+          "update_check": None, "feedback_name": "", "feedback_contacts": []}
 
 
 def apply(new: Settings) -> None:
@@ -313,6 +313,28 @@ def get_update_check() -> bool | None:
 def set_update_check(enabled: bool) -> None:
     if _state["update_check"] != bool(enabled):
         _state["update_check"] = bool(enabled)
+        save()
+
+
+def get_feedback_name() -> str:
+    """Name aus dem letzten Feedback-Bericht, fuer den naechsten."""
+    return str(_state["feedback_name"] or "")
+
+
+def set_feedback_name(name: str) -> None:
+    if _state["feedback_name"] != name:
+        _state["feedback_name"] = str(name)
+        save()
+
+
+def get_feedback_contacts() -> list[dict]:
+    """Kontaktwege aus dem letzten Feedback-Bericht: [{type, value}, ...]."""
+    return [dict(c) for c in _state["feedback_contacts"]]
+
+
+def set_feedback_contacts(contacts: list[dict]) -> None:
+    if _state["feedback_contacts"] != contacts:
+        _state["feedback_contacts"] = [dict(c) for c in contacts]
         save()
 
 
@@ -621,6 +643,10 @@ def load() -> None:
     _state["break_minutes"] = max(0, min(BREAK_MAX, minutes))
     stored = raw.get("update_check")
     _state["update_check"] = None if stored is None else bool(stored)
+    _state["feedback_name"] = str(raw.get("feedback_name") or "")
+    contacts = raw.get("feedback_contacts")
+    _state["feedback_contacts"] = ([c for c in contacts if isinstance(c, dict)]
+                                   if isinstance(contacts, list) else [])
     i18n.set_language(_state["language"])
 
 
@@ -652,6 +678,8 @@ def save() -> None:
         "reference_file": _state["reference_file"],
         "break_minutes": _state["break_minutes"],
         "update_check": _state["update_check"],
+        "feedback_name": _state["feedback_name"],
+        "feedback_contacts": _state["feedback_contacts"],
         "values": asdict(CFG),
         "user_templates": {n: asdict(s) for n, s in _state["user_templates"].items()},
     }

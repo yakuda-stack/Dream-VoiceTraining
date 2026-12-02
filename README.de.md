@@ -29,9 +29,9 @@ Volle Unterstützung für **Linux** und **Windows**. Portable Versionen benötig
 | :--- | :--- | :--- |
 | **Linux (Einzeiler)** | `curl -fsSL https://raw.githubusercontent.com/yakuda-stack/Dream-VoiceTraining/main/install.sh \| bash` | Automatische Installation für Arch, Ubuntu, Debian, Fedora, openSUSE |
 | **Arch / CachyOS (AUR)** | `paru -S dream-voicetraining` | Offizielles AUR-Paket |
-| **Linux (AppImage)** | [AppImage herunterladen](https://github.com/yakuda-stack/Dream-VoiceTraining/releases/download/v1.2.0/Dream-VoiceTraining-1.2.0-x86_64.AppImage) | Einzelne Datei, direkt ausführbar (`chmod +x`) |
-| **Windows (Installer)** | [Setup `.exe` herunterladen](https://github.com/yakuda-stack/Dream-VoiceTraining/releases/download/v1.2.0/Dream-VoiceTraining-1.2.0.exe) | Richtet sich beim ersten Start selbst ein: Startmenü- und Desktop-Verknüpfung, ohne Administratorrechte, Deinstallation über Apps & Features |
-| **Windows (Portable)** | [Portable `.exe` herunterladen](https://github.com/yakuda-stack/Dream-VoiceTraining/releases/download/v1.2.0/Dream-VoiceTraining-1.2.0-Portable.exe) | Ohne Installation, speichert Daten im eigenen Ordner |
+| **Linux (AppImage)** | [AppImage herunterladen](https://github.com/yakuda-stack/Dream-VoiceTraining/releases/download/v1.2.1/Dream-VoiceTraining-1.2.1-x86_64.AppImage) | Einzelne Datei, direkt ausführbar (`chmod +x`) |
+| **Windows (Installer)** | [Setup `.exe` herunterladen](https://github.com/yakuda-stack/Dream-VoiceTraining/releases/download/v1.2.1/Dream-VoiceTraining-1.2.1.exe) | Richtet sich beim ersten Start selbst ein: Startmenü- und Desktop-Verknüpfung, ohne Administratorrechte, Deinstallation über Apps & Features |
+| **Windows (Portable)** | [Portable `.exe` herunterladen](https://github.com/yakuda-stack/Dream-VoiceTraining/releases/download/v1.2.1/Dream-VoiceTraining-1.2.1-Portable.exe) | Ohne Installation, speichert Daten im eigenen Ordner |
 | **Alle Versionen** | [GitHub Releases-Übersicht](https://github.com/yakuda-stack/Dream-VoiceTraining/releases) | Übersicht aller Versionen & Veröffentlichungsnotizen |
 
 ---
@@ -59,7 +59,8 @@ Volle Unterstützung für **Linux** und **Windows**. Portable Versionen benötig
 - **Serie & Pausen-Erinnerung:** Tage am Stück mit Aufnahme und ein Hinweis auf eine Pause nach 20 Minuten (einstellbar).
 - **Anpassbare Zielprofile:** Vergleiche deine Werte mit Zielbereichen für maskuline, androgyne oder feminine Stimmlagen.
 - **Update-Hinweis:** Die Versionsnummer unten rechts leuchtet gelb, wenn es ein neues Release gibt — ein Klick zeigt, was neu ist, und den passenden Download.
-- **Datenschutzfreundlich:** Nach XDG-Standards, keine Telemetrie, kein Cloud-Zwang. Netzwerkanfragen nur für die Update-Prüfung, wenn du sie erlaubst (einmal gefragt), und für den Changelog.
+- **Feedback senden:** *Einstellungen → Info → Feedback senden* — Wunsch, Feedback, Fehler oder Sonstiges, direkt an den Discord des Entwicklers. Name freiwillig, bis zu 5 Kontaktwege; kein GitHub-Konto und kein Server-Beitritt nötig.
+- **Datenschutzfreundlich:** Nach XDG-Standards, keine Telemetrie, kein Cloud-Zwang. Netzwerkanfragen nur für die Update-Prüfung, wenn du sie erlaubst (einmal gefragt), für den Changelog und wenn du Feedback sendest (nur was du eingetippt und angehakt hast; Systeminfo und Debug-Protokoll nur mit Zustimmung, Home-Ordner und Benutzername unkenntlich, Aufnahmen nie).
 
 **Sprachen:** Englisch und Deutsch sind eingebaut. Jede Datei im Ordner [`locales/`](locales) erscheint im Sprach-Dropdown — `en.json` kopieren, oben `"lang"` und `"name"` setzen und übersetzen. Fehlende Texte fallen auf Englisch zurück. Eigene Dateien können auch nach `~/.config/dream-voicetraining/locales/`.
 

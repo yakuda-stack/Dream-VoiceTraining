@@ -4,6 +4,40 @@ Notable changes per release. Format follows
 [Keep a Changelog](https://keepachangelog.com/), versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.2.1] — 2026-12-02
+
+### Added
+
+- **Send feedback from inside the app.** *Settings → Info → 📝 Send
+  feedback* opens a window: pick *Wish*, *Feedback*, *Bug* or *Other*, an
+  optional name, a title and the text. It is posted as a new thread into
+  the *dv-app-feedback* forum on the Discord server – no GitHub account
+  and no server join needed (`ui/feedback_dialog.py`, `core/feedback.py`).
+- **Contact (optional).** *＋ Add contact* adds up to 5 rows – *Discord*,
+  *E-Mail*, *Fluxer*, *VRChat* or *Other* – so the developer can ask
+  back. Name and contacts are remembered for the next report.
+- **New theme "Trans".** *Settings → Design*: the tile shows the trans
+  flag, the window background shows its five stripes (toned down so text
+  stays readable), with a light blue accent, pink highlights and white
+  text. A background image of your own still takes priority.
+- **System info and debug log for bug reports.** App version, OS, install
+  type and the debug log (the same as *Settings → Info → Debug*) go along
+  as `logs.txt`. Home folder and user name become `~` and `<user>`.
+  *› What is sent* shows everything before sending.
+
+### Privacy
+
+- The consent box is always needed; system info and debug log are needed
+  for bug reports and optional otherwise. Pressing *Send* without them
+  says so above the buttons, scrolls down and outlines the missing box.
+  If sending fails, the window stays open with your text still in it.
+- Reports go through a small Cloudflare Worker
+  (`dcb-feedback.sroller108.workers.dev`, `FEEDBACK_URL` in
+  `core/paths.py`, shared with OSC-DreamChatbox). It keeps the Discord
+  webhook secret, checks lengths, allows 5 reports per hour per
+  connection and does not pass your IP address on. Recordings are never
+  sent. The privacy note under *Settings → Info* says so.
+
 ## [1.2.0] — 2026-11-11
 
 ### Added

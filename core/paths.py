@@ -51,11 +51,14 @@ SOURCE_DIR = Path(__file__).resolve().parents[1]
 
 APP_ID = "dream-voicetraining"
 APP_NAME = "Dream-VoiceTraining"
-APP_VERSION = "1.2.0"
+APP_VERSION = "1.2.1"
 
 APP_URL = "https://github.com/yakuda-stack/Dream-VoiceTraining"
 ISSUES_URL = APP_URL + "/issues"
 DISCORD_URL = "https://discord.gg/ShNKvvZu74"
+# Relay (Cloudflare Worker), das "Feedback senden" ins Forum dv-app-feedback
+# stellt — siehe core/feedback.py. Kein Geheimnis, der Webhook bleibt dort.
+FEEDBACK_URL = "https://dcb-feedback.sroller108.workers.dev"
 KOFI_URL = "https://ko-fi.com/yakuda_"
 
 # Der Changelog aus dem Netz. Zwei Zweignamen, weil ein umbenannter
